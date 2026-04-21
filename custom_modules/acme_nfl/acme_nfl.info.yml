@@ -1,0 +1,7 @@
+name: 'ACME NFL'
+type: module
+description: 'Read NFL data from Remote API'
+core: 10.x
+package: 'ACME'
+dependencies:
+  - views

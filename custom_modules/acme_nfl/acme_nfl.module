@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Contains acme_nfl.module.
+ */
+
+/**
+ * Implements hook_cron().
+ */
+function acme_nfl_cron() {
+  // Sync NFL Teams on cron run.
+  $nfl_team_service = \Drupal::service('acme_nfl.nfl_team_service');
+  $nfl_team_service->syncTeams();
+}

@@ -1,0 +1,20 @@
+add nfl team entities:
+  title: 'Create new NFL Team entities'
+
+administer nfl team entities:
+  title: 'Administer NFL Team entities'
+  description: 'Allow to access the administration form to configure NFL Team entities.'
+  restrict access: true
+
+delete nfl team entities:
+  title: 'Delete NFL Team entities'
+
+edit nfl team entities:
+  title: 'Edit NFL Team entities'
+
+view published nfl team entities:
+  title: 'View published NFL Team entities'
+
+view unpublished nfl team entities:
+  title: 'View unpublished NFL Team entities'
+

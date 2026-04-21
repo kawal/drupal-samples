@@ -1,0 +1,7 @@
+langcode: en
+status: true
+dependencies: {  }
+name: 'NFL Team Conference'
+vid: nfl_team_conference
+description: ''
+weight: 0

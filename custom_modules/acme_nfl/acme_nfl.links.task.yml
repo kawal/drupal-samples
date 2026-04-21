@@ -1,0 +1,21 @@
+# NFL Team routing definition
+nfl_team.settings_tab:
+  route_name: nfl_team.settings
+  title: 'Settings'
+  base_route: nfl_team.settings
+
+entity.nfl_team.canonical:
+  route_name: entity.nfl_team.canonical
+  base_route: entity.nfl_team.canonical
+  title: 'View'
+
+entity.nfl_team.edit_form:
+  route_name: entity.nfl_team.edit_form
+  base_route: entity.nfl_team.canonical
+  title: 'Edit'
+
+entity.nfl_team.delete_form:
+  route_name:  entity.nfl_team.delete_form
+  base_route:  entity.nfl_team.canonical
+  title: Delete
+  weight: 10

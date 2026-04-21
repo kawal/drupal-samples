@@ -1,0 +1,5 @@
+entity.nfl_team.add_form:
+  route_name: entity.nfl_team.add_form
+  title: 'Add NFL Team'
+  appears_on:
+    - entity.nfl_team.collection

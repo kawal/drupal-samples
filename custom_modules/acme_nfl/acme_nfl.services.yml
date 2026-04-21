@@ -1,0 +1,8 @@
+services:
+  acme_nfl.nfl_team_service:
+    class: Drupal\acme_nfl\NflTeamService
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+      - '@entity_type.manager'
+      - '@logger.factory'

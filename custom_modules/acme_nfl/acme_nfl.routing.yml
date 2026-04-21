@@ -1,0 +1,9 @@
+acme_nfl.acme_nfl_config_form:
+  path: '/admin/config/acme_nfl/acme_nfl_config'
+  defaults:
+    _form: '\Drupal\acme_nfl\Form\AcmeNflConfigForm'
+    _title: 'ACME NFL Configuration'
+  requirements:
+    _permission: 'access administration pages'
+  options:
+    _admin_route: TRUE

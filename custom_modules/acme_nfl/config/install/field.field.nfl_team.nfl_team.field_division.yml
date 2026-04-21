@@ -1,0 +1,29 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.nfl_team.field_division
+    - taxonomy.vocabulary.nfl_team_division
+  module:
+    - acme_nfl
+id: nfl_team.nfl_team.field_division
+field_name: field_division
+entity_type: nfl_team
+bundle: nfl_team
+label: Division
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      nfl_team_division: nfl_team_division
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

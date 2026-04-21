@@ -1,0 +1,21 @@
+
+# NFL Team menu items definition
+entity.nfl_team.collection:
+  title: 'NFL Team list'
+  route_name: entity.nfl_team.collection
+  description: 'List NFL Team entities'
+  parent: system.admin_structure
+  weight: 100
+
+nfl_team.admin.structure.settings:
+  title: 'NFL Team settings'
+  description: 'Configure NFL Team entities'
+  route_name: nfl_team.settings
+  parent: system.admin_structure
+
+acme_nfl.acme_nfl_config_form:
+  title: 'ACME NFL Configuration'
+  route_name: acme_nfl.acme_nfl_config_form
+  description: 'A description for the menu entry'
+  parent: system.admin_config_services
+  weight: 99
