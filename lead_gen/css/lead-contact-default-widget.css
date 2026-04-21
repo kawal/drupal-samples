@@ -1,0 +1,8 @@
+.lead-contact-row-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+  gap: 10px;
+}

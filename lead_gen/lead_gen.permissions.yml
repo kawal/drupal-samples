@@ -1,0 +1,27 @@
+administer lead gen:
+  title: 'Administer Lead Generation'
+  description: 'Administer Lead Generation'
+
+administer lead sources:
+  title: 'Administer lead sources'
+  description: 'Administer lead sources'
+
+administer leads:
+  title: 'Administer leads'
+  description: 'Administer leads'
+
+view leads:
+  title: 'View leads'
+  description: 'View leads'
+
+administer lead source settings:
+  title: 'Administer lead source settings'
+  description: 'Administer lead source settings'
+
+administer lead settings:
+  title: 'Administer lead settings'
+  description: 'Administer lead settings'
+
+access lead gen administration pages:
+  title: 'access lead gen administration pages'
+  description: 'access lead gen administration pages'

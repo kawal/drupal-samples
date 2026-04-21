@@ -1,0 +1,8 @@
+name: Lead Gen
+type: module
+description: Provides lead generation tool for internal purposes
+package: Custom
+core_version_requirement: ^10
+dependencies:
+  - key:key
+  - simple_cron:simple_cron

@@ -1,0 +1,31 @@
+lead_gen.overview:
+  title: 'Lead Generation'
+  description: 'Lead Generation'
+  route_name: lead_gen.overview
+  parent: system.admin_config
+  weight: -100
+
+lead_gen.settings:
+  title: 'Settings'
+  description: 'Lead Generation Settings'
+  route_name: lead_gen.settings
+  parent: lead_gen.overview
+  weight: -100
+
+entity.lead_source.settings:
+  title: 'Lead Source'
+  description: 'Configure a lead source entity type.'
+  route_name: entity.lead_source.settings
+  parent: system.admin_structure
+
+entity.lead_source.collection:
+  title: 'Lead Sources'
+  description: 'List of lead sources.'
+  route_name: entity.lead_source.collection
+  parent: lead_gen.overview
+
+entity.lead.settings:
+  title: 'Lead'
+  description: 'Configure a lead entity type.'
+  route_name: entity.lead.settings
+  parent: system.admin_structure

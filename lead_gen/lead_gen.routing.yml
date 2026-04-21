@@ -1,0 +1,43 @@
+lead_gen.overview:
+  path: '/admin/config/lead_generation'
+  defaults:
+    _title: 'Lead Generation'
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+  requirements:
+    _permission: 'access lead gen administration pages'
+
+lead_gen.settings:
+  path: '/admin/config/lead_generation/settings'
+  defaults:
+    _title: 'Lead Generation Settings'
+    _form: 'Drupal\lead_gen\Form\LeadGenSettingsForm'
+  requirements:
+    _permission: 'administer lead gen'
+
+entity.lead_source.settings:
+  path: '/admin/structure/lead_source'
+  defaults:
+    _form: '\Drupal\lead_gen\Form\LeadSourceSettingsForm'
+    _title: 'Lead Source'
+  requirements:
+    _permission: 'administer lead source settings'
+
+entity.lead.settings:
+  path: '/admin/structure/lead'
+  defaults:
+    _form: '\Drupal\lead_gen\Form\LeadSettingsForm'
+    _title: 'Lead'
+  requirements:
+    _permission: 'administer lead settings'
+
+entity.lead.collection:
+  path: '/admin/config/lead_generation/lead_source/{lead_source}/leads'
+  defaults:
+    _form: '\Drupal\lead_gen\Form\LeadListForm'
+    _title_callback: '\Drupal\lead_gen\Form\LeadListForm::getTitle'
+  requirements:
+    _permission: 'view leads'
+  options:
+    parameters:
+      lead_source:
+        type: entity:lead_source

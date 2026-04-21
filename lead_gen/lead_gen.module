@@ -1,0 +1,116 @@
+<?php
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Url;
+use Drupal\lead_gen\LeadSourceInterface;
+use Drupal\lead_gen\LeadInterface;
+use Drupal\Component\Serialization\Json;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_entity_operation_alter().
+ */
+function lead_gen_entity_operation_alter(array &$operations, EntityInterface $entity) {
+  if ($entity->getEntityTypeId() == 'lead_source') {
+    $operations['view_leads']['title'] = t('View leads');
+    $operations['view_leads']['url'] = Url::fromRoute('entity.lead.collection', [
+      'lead_source' => $entity->id(),
+    ]);
+    $operations['view_leads']['weight'] = 99;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert().
+ */
+function lead_gen_lead_source_insert(LeadSourceInterface $lead_source) {
+  lead_gen_lead_source_update($lead_source);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update().
+ */
+function lead_gen_lead_source_update(LeadSourceInterface $lead_source) {
+  $leads = \Drupal::service('lead_gen.entity_helper')->getLeads([
+    'lead_source' => $lead_source->id(),
+  ]);
+  $all_leads = \Drupal::service('lead_gen.entity_helper')->getLeads();
+  foreach ($all_leads as $all_lead) {
+    $all_leads_by_website[$all_lead->field_website->value] = $all_lead->id();
+  }
+  if (!$leads) {
+    $sellers_json_uri = $lead_source->sellers_json->entity ? $lead_source->sellers_json->entity->getFileUri() : NULL;
+    if ($sellers_json_uri) {
+      $full_path = \Drupal::service('file_system')->realpath($sellers_json_uri);
+
+      $sellers_json_content = file_get_contents($full_path);
+      if ($sellers_json_content) {
+        $sellers_json_data = Json::decode($sellers_json_content);
+        if (!empty($sellers_json_data['sellers'])) {
+          $lead_storage = \Drupal::entityTypeManager()->getStorage('lead');
+          $i = 0;
+          foreach ($sellers_json_data['sellers'] as $seller) {
+            if (!isset($all_leads_by_website[$seller['domain']])) {
+              $lead = $lead_storage->create([
+                'name' => $seller['name'] ?? $seller['domain'],
+                'field_website' => $seller['domain'],
+                'lead_source' => $lead_source->id(),
+              ]);
+              $lead->save();
+              $i++;
+
+              if ($i == $lead_source->limit->value) {
+                break;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_delete().
+ */
+function lead_gen_lead_source_delete(LeadSourceInterface $lead_source) {
+  $leads = \Drupal::service('lead_gen.entity_helper')->getLeads([
+    'lead_source' => $lead_source->id(),
+  ]);
+  foreach ($leads as $lead) {
+    $lead->delete();
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function lead_gen_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  switch ($form_id) {
+    case 'lead_add_form':
+    case 'lead_edit_form':
+      if (isset($form['field_countries'])) {
+       // $form['field_countries']['#after_build'][] = 'lead_gen_after_build_countries';
+      }
+      break;
+  }
+}
+
+/**
+ * After build callback to modify multi-field values dynamically.
+ */
+function lead_gen_after_build_countries(array $element, FormStateInterface $form_state) {
+
+  foreach ($element['widget'] as $delta => &$widget) {
+    if (is_numeric($delta)) {
+      $element['widget'][$delta]['metric']['#type'] = 'select';
+      $element['widget'][$delta]['metric']['#options'] = [
+        '' => t('- Select -'),
+        'USA' => t('United states'),
+        'UK' => t('United Kingdom'),
+      ];
+    }
+  }
+
+  return $element;
+}

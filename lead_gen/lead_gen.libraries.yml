@@ -1,0 +1,15 @@
+
+lead_contact_default_widget:
+  css:
+    component:
+      css/lead-contact-default-widget.css: {}
+
+lead_metric_default_widget:
+  css:
+    component:
+      css/lead-metric-default-widget.css: {}
+
+lead_list_form:
+  css:
+    component:
+      css/lead-list-form.css: {}

@@ -1,0 +1,5 @@
+lead_source.add_form:
+  title: 'Add Lead Source'
+  route_name: entity.lead_source.add_form
+  appears_on:
+    - entity.lead_source.collection

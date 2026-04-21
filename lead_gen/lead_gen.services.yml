@@ -1,0 +1,10 @@
+services:
+  lead_gen.entity_helper:
+    class: Drupal\lead_gen\Service\EntityHelper
+    arguments: ['@entity_type.manager']
+  lead_gen.services_api:
+    class: Drupal\lead_gen\Service\ServicesApi
+    arguments: ['@config.factory', '@key.repository', '@http_client', '@logger.factory']
+  lead_gen.lead_worker:
+    class: Drupal\lead_gen\Service\LeadWorker
+    arguments: ['@logger.factory', '@lead_gen.entity_helper', '@lead_gen.services_api']

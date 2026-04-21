@@ -1,0 +1,4 @@
+.country-filter-wrapper .form-item,
+.device-filter-wrapper .form-item {
+  display: inline-block;
+}
